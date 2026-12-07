@@ -29,7 +29,6 @@ void expect_keys(const RouteSelection& selection, const double* keys, std::size_
     }
 }
 
-// Возвращает потоки на место даже при исключении или провале ASSERT.
 class ConsoleInput final {
     private:
         std::istringstream input_;
@@ -229,7 +228,6 @@ TEST(TreeTest, RemoveTwoChildrenPreservesSuccessorIdentity) {
     const double expected[] = {5, 15, 17, 20, 25};
     expect_keys(tree.select(AllRoutesCriterion()), expected, 5);
 
-    // У преемника нет левого ребёнка: он сразу справа от удаляемого узла.
     EXPECT_TRUE(tree.remove(Route(20)));
     const double after[] = {5, 15, 17, 25};
     expect_keys(tree.select(AllRoutesCriterion()), after, 4);

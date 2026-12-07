@@ -69,7 +69,6 @@ void input_route(Route& route) {
     }
     double length = input_number("Длина маршрута (км, не меньше 0): ");
     double time = input_number("Время в пути (ч, не меньше 0): ");
-    // Сначала полностью читаем и проверяем новый маршрут, затем заменяем старый.
     route = Route(name, length, time);
 }
 

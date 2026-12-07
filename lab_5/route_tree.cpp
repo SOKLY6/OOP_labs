@@ -52,7 +52,6 @@ bool RouteTree::empty() const {
 }
 
 bool RouteTree::insert(const Route& route) {
-    // link указывает на владельца текущего узла, но сам ничем не владеет.
     std::unique_ptr<Node>* link = &this->root_;
     while (*link) {
         if (route < *(*link)->route_) {
@@ -102,12 +101,10 @@ bool RouteTree::remove(const Route& key) {
         while ((*successor)->left_) {
             successor = &(*successor)->left_;
         }
-        // Переносим саму запись: старые weak_ptr на преемника остаются рабочими.
         (*link)->route_ = std::move((*successor)->route_);
         auto removed = std::move(*successor);
         *successor = std::move(removed->right_);
     } else {
-        // Сначала сохраняем узел, чтобы его ребёнок жил до конца переноса.
         auto removed = std::move(*link);
         if (removed->left_) {
             *link = std::move(removed->left_);

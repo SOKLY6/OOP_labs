@@ -34,8 +34,6 @@ if(NOT GTest_FOUND)
         GIT_TAG v1.14.0
     )
     FetchContent_MakeAvailable(googletest)
-    # Google Test 1.14: предупреждение о char8_t в gtest-printers.h на AppleClang 21.
-    # Исключение относится только к сборке зависимости, не к коду лабораторной.
     if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND
        CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 21)
         target_compile_options(gtest PRIVATE -Wno-character-conversion)
