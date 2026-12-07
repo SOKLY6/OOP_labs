@@ -1,0 +1,22 @@
+.DS_Store
+.vscode/
+build*/
+cmake-build*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+_deps/
+compile_commands.json
+*.o
+*.a
+*.dylib
+*.so
+*.exe
+*.dSYM/
+main
+main *
+tests
+/lab_1/Cmake
+/lab_1/CMake *
