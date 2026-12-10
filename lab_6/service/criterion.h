@@ -2,7 +2,7 @@
 
 #include <cstddef>
 
-#include "abonement.h"
+#include "models/abonement.h"
 
 class AbonementCriterion {
     public:

@@ -5,7 +5,7 @@
 #include <string>
 #include <string_view>
 
-#include "service.h"
+#include "service/service.h"
 
 class ConsoleInterface final {
     private:

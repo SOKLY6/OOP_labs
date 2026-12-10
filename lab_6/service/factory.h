@@ -5,8 +5,8 @@
 #include <string_view>
 #include <vector>
 
-#include "abonement.h"
-#include "criterion.h"
+#include "models/abonement.h"
+#include "service/criterion.h"
 
 class AbonementFactory {
     public:

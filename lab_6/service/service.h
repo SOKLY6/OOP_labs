@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include "container.h"
-#include "criterion.h"
-#include "factory.h"
+#include "repository/container.h"
+#include "service/criterion.h"
+#include "service/factory.h"
 
 struct AbonementResult final {
     const Abonement* abonement;

@@ -1,8 +1,8 @@
 #include <iostream>
 #include <memory>
 
-#include "interface.h"
-#include "quarterly_abonement.h"
+#include "adapter/interface.h"
+#include "models/quarterly_abonement.h"
 
 int main() {
     MemoryRepository repository;

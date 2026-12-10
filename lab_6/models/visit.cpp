@@ -1,4 +1,4 @@
-#include "visit.h"
+#include "models/visit.h"
 
 #include <stdexcept>
 

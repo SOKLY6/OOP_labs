@@ -15,8 +15,12 @@ if(ENABLE_SANITIZERS)
     endif()
 endif()
 
-file(GLOB LAB_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-list(REMOVE_ITEM LAB_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/tests.cpp")
+file(GLOB LAB_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/models/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/service/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/repository/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/adapter/*.cpp"
+)
 add_library(cinema STATIC ${LAB_SOURCES})
 target_include_directories(cinema PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_options(cinema PRIVATE -Wall -Wextra -Wpedantic)
@@ -39,7 +43,7 @@ if(NOT GTest_FOUND)
     endif()
 endif()
 
-add_executable(tests tests.cpp)
+add_executable(tests tests/tests.cpp)
 target_link_libraries(tests PRIVATE cinema GTest::gtest_main)
 target_compile_options(tests PRIVATE -Wall -Wextra -Wpedantic)
 enable_testing()

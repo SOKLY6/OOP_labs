@@ -9,8 +9,8 @@
 #include <type_traits>
 #include <utility>
 
-#include "interface.h"
-#include "quarterly_abonement.h"
+#include "adapter/interface.h"
+#include "models/quarterly_abonement.h"
 
 namespace {
 

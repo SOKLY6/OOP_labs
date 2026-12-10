@@ -4,9 +4,9 @@
 #include <memory>
 #include <vector>
 
-#include "abonement.h"
-#include "session.h"
-#include "visit.h"
+#include "models/abonement.h"
+#include "models/session.h"
+#include "models/visit.h"
 
 class CinemaReader {
     public:
