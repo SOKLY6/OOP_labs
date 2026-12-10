@@ -16,7 +16,7 @@ std::unique_ptr<Abonement> QuarterlyAbonement::clone() const {
     return std::make_unique<QuarterlyAbonement>(*this);
 }
 
-std::string_view QuarterlyFactory::name() const { return "Квартальный: 90 дней, 30 посещений (расширение)"; }
+std::string_view QuarterlyFactory::name() const { return "Квартальный: 90 дней, 30 посещений"; }
 std::unique_ptr<Abonement> QuarterlyFactory::create(int id, std::string owner, double price,
                                                   DateTime registered) const {
     return std::make_unique<QuarterlyAbonement>(id, std::move(owner), price, registered);

@@ -23,7 +23,6 @@ void menu() {
               << "8. Показать сохранённую выборку\n"
               << "9. Показать размер и высоту дерева\n"
               << "10. Очистить дерево\n"
-              << "11. Запустить отдельную демонстрацию\n"
               << "0. Выход\n";
 }
 
@@ -114,21 +113,4 @@ void select_routes(const RouteTree& tree, RouteSelection& selection) {
     LengthCriterion criterion(input_number("Верхняя граница X (км, длина строго меньше X): "));
     selection = tree.select(criterion);
     std::cout << "Сохранённая выборка (сначала число ссылок):\n" << selection;
-}
-
-void demonstrate() {
-    RouteTree tree;
-    tree.insert(Route("Лесной", 12, 2.5));
-    tree.insert(Route("Парковый", 5, 1));
-    tree.insert(Route("Горный", 20, 5));
-    tree.insert(Route("Речной", 8, 1.5));
-    tree.insert(Route("Озёрный", 15, 3));
-    tree.insert(Route("Дальний", 25, 6));
-
-    std::cout << "Отдельное демонстрационное дерево:\n";
-    output_tree(tree);
-    RouteSelection selection = tree.select(LengthCriterion(15));
-    std::cout << "Выборка: длина < 15 км (сначала число ссылок):\n" << selection;
-    tree.remove(Route(12));
-    std::cout << "После удаления маршрута длиной 12 км:\n" << selection;
 }

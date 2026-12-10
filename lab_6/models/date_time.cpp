@@ -1,7 +1,6 @@
 #include "models/date_time.h"
 
-#include <iomanip>
-#include <sstream>
+#include <format>
 #include <stdexcept>
 
 void validate_date(DateTime value) {
@@ -39,17 +38,7 @@ DateTime parse_date(const std::string& text) {
 
 std::string format_date(DateTime value) {
     validate_date(value);
-    using namespace std::chrono;
-    auto day = floor<days>(value);
-    year_month_day date(day);
-    hh_mm_ss time(value - day);
-    std::ostringstream out;
-    out << std::setfill('0') << std::setw(4) << int(date.year()) << '-'
-        << std::setw(2) << unsigned(date.month()) << '-'
-        << std::setw(2) << unsigned(date.day()) << ' '
-        << std::setw(2) << time.hours().count() << ':'
-        << std::setw(2) << time.minutes().count();
-    return out.str();
+    return std::format("{:%F %R}", value);
 }
 
 DateTime current_time() {

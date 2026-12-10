@@ -21,4 +21,3 @@ void find_route(const RouteTree& tree);
 void remove_route(RouteTree& tree);
 void output_tree(const RouteTree& tree, bool reverse = false);
 void select_routes(const RouteTree& tree, RouteSelection& selection);
-void demonstrate();

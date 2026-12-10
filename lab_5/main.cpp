@@ -36,7 +36,6 @@ int main() {
                     tree.clear();
                     std::cout << "Дерево очищено. Ссылки сохранённой выборки истекли.\n";
                     break;
-                case 11: demonstrate(); break;
                 default: std::cout << "Неверный номер команды.\n";
             }
         } catch (const std::exception& error) {
